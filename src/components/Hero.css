@@ -1,0 +1,183 @@
+/* Hero.css */
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 600px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  background: transparent;
+}
+
+/* Content */
+.hero__content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: var(--space-32) var(--container-padding) var(--space-24);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.hero__text {
+  max-width: 800px;
+}
+
+/* Subline */
+.hero__subline {
+  display: block;
+  font-family: var(--font-label);
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: var(--space-4);
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 700ms var(--ease-out),
+              transform 700ms var(--ease-out);
+  transition-delay: 0ms;
+}
+
+.hero__subline--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Headline */
+.hero__headline {
+  font-family: var(--font-display);
+  font-size: var(--text-hero);
+  font-weight: 300;
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-hero);
+  color: var(--color-text-primary);
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 900ms var(--ease-out),
+              transform 900ms var(--ease-out);
+  transition-delay: 300ms;
+}
+
+.hero__headline--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hero__headline-italic {
+  font-style: italic;
+}
+
+/* Actions */
+.hero__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  margin-top: var(--space-8);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 500ms var(--ease-out),
+              transform 500ms var(--ease-out);
+  transition-delay: 800ms;
+}
+
+.hero__actions--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hero__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-family: var(--font-label);
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-bg-primary);
+  background: var(--color-accent);
+  text-decoration: none;
+  padding: var(--space-4) var(--space-8);
+  transition: background var(--duration-fast) var(--ease-out),
+              color var(--duration-fast) var(--ease-out),
+              transform var(--duration-fast) var(--ease-out);
+}
+
+.hero__cta:hover {
+  background: var(--color-accent-light);
+  transform: translateY(-2px);
+}
+
+/* Scroll indicator */
+.hero__scroll-indicator {
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 500ms var(--ease-out),
+              transform 500ms var(--ease-out);
+  transition-delay: 1200ms;
+  align-self: center;
+}
+
+.hero__scroll-indicator--visible {
+  opacity: 0.7;
+  transform: translateY(0);
+}
+
+.hero__scroll-indicator--hidden {
+  opacity: 0 !important;
+  pointer-events: none;
+}
+
+.hero__scroll-label {
+  font-family: var(--font-label);
+  font-size: 0.6rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.hero__scroll-line {
+  display: block;
+  width: 1px;
+  height: 40px;
+  background: var(--color-accent);
+  animation: scrollPulse 2s var(--ease-in-out) infinite;
+}
+
+@keyframes scrollPulse {
+  0%, 100% { transform: scaleY(1); transform-origin: top; opacity: 1; }
+  50% { transform: scaleY(0.4); transform-origin: top; opacity: 0.4; }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hero__content {
+    align-items: center;
+    text-align: center;
+    padding-bottom: var(--space-16);
+  }
+  .hero__text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .hero__headline {
+    align-items: center;
+  }
+  .hero__actions {
+    justify-content: center;
+  }
+}

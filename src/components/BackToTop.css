@@ -1,0 +1,41 @@
+/* BackToTop.css */
+.back-to-top {
+  position: fixed;
+  bottom: var(--space-8);
+  right: var(--space-8);
+  z-index: 500;
+  width: 44px;
+  height: 44px;
+  background: var(--color-accent);
+  color: var(--color-bg-primary);
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity var(--duration-normal) var(--ease-out),
+              transform var(--duration-normal) var(--ease-out),
+              background var(--duration-fast) var(--ease-out);
+  pointer-events: none;
+  box-shadow: 0 0 40px rgba(201, 147, 58, 0.15), 0 0 80px rgba(201, 147, 58, 0.05);
+}
+
+.back-to-top--visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.back-to-top:hover {
+  background: var(--color-accent-light);
+  transform: translateY(-2px);
+}
+
+@media (max-width: 640px) {
+  .back-to-top {
+    bottom: var(--space-6);
+    right: var(--space-6);
+  }
+}
